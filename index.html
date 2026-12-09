@@ -2909,6 +2909,111 @@
       100% { opacity: 0; }
     }
 
+    /* 10 Nappkalender: today's moon over a solunar bite curve, tiers coloured as in the app */
+    .vis-napp {
+      --tier: 56, 189, 248;
+      background: radial-gradient(circle at 80% 22%, rgba(150, 190, 255, 0.1), transparent 42%);
+    }
+
+    .vis-napp[data-tier="topp"] { --tier: 52, 211, 153; }
+    .vis-napp[data-tier="okej"] { --tier: 251, 191, 36; }
+    .vis-napp[data-tier="trogt"] { --tier: 251, 113, 133; }
+
+    .napp-top {
+      position: absolute;
+      left: 10%;
+      top: 14%;
+    }
+
+    .napp-val {
+      font-size: clamp(2.2rem, 14cqmin, 4.2rem);
+      font-weight: 900;
+      letter-spacing: -0.05em;
+      line-height: 0.9;
+      color: #fff;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .napp-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.5em;
+      margin-top: 0.7em;
+      font-family: var(--mono);
+      font-size: 8.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      color: rgba(255,255,255,0.4);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .napp-meta i {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: rgb(var(--tier));
+      box-shadow: 0 0 8px rgb(var(--tier));
+      transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .napp-tier {
+      color: rgb(var(--tier));
+      transition: color 0.3s ease;
+    }
+
+    .napp-moon {
+      position: absolute;
+      right: 10%;
+      top: 12%;
+      width: 20cqmin;
+      aspect-ratio: 1;
+    }
+
+    .napp-moon svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      filter: drop-shadow(0 0 12px rgba(200, 225, 255, 0.25));
+    }
+
+    .napp-illum {
+      position: absolute;
+      left: 50%;
+      top: 100%;
+      translate: -50% 0;
+      margin-top: 0.7em;
+      font-family: var(--mono);
+      font-size: 8px;
+      letter-spacing: 0.14em;
+      white-space: nowrap;
+      color: rgba(255,255,255,0.35);
+    }
+
+    .napp-chart {
+      position: absolute;
+      left: 0;
+      top: 35%;
+      width: 100%;
+    }
+
+    .napp-chart svg {
+      display: block;
+      width: 100%;
+      aspect-ratio: 6 / 1;
+      overflow: visible;
+    }
+
+    .napp-band { fill: rgba(255,255,255,0.045); }
+    .napp-grid { stroke: rgba(255,255,255,0.1); stroke-width: 0.6; stroke-dasharray: 1.5 2.5; }
+    .napp-base { fill: none; stroke: rgba(255,255,255,0.16); stroke-width: 1.1; stroke-linejoin: round; }
+    .napp-line { fill: none; stroke: url(#nappTier); stroke-width: 1.7; stroke-linejoin: round; }
+    .napp-area { fill: url(#nappTier); opacity: 0.14; }
+    .napp-cur line { stroke: rgba(255,255,255,0.5); stroke-width: 0.7; }
+    .napp-cur .halo { fill: rgba(var(--tier), 0.25); transition: fill 0.3s ease; }
+    .napp-cur .dot { fill: rgb(var(--tier)); transition: fill 0.3s ease; }
+
     /* Only animate while the wall is on screen */
     .wall:not(.live) .tile-inner *,
     .wall:not(.live) .tile-inner *::before,
@@ -4058,9 +4163,32 @@
           </div>
         </a>
 
+        <a href="https://nappkalender.ekdahl-simon.workers.dev/" class="tile project-card">
+          <div class="tile-inner">
+            <div class="tile-screen vis-napp" data-vis="napp" aria-hidden="true"></div>
+            <blockquote class="tile-quote"><span data-i18n="quote11">Kan m&aring;nen s&auml;ga n&auml;r fisken nappar?</span></blockquote>
+            <div class="tile-ui">
+              <div class="tile-head">
+                <span class="project-number">10</span><span class="tile-cat">Astro / Data</span>
+                <svg class="project-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+              </div>
+              <div class="tile-foot">
+                <div class="project-name" data-i18n="project11Name">NAPPKALENDER</div>
+                <p class="project-desc" data-i18n="project11Desc">Fiskeprognos som v&auml;ger ihop solunar-perioder, m&aring;nfas, lufttryck och vattentemperatur till ett nappbetyg per dag.</p>
+                <div class="project-tags">
+                  <span class="tag">Next.js</span>
+                  <span class="tag">TypeScript</span>
+                  <span class="tag">SMHI API</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </a>
+
+<!-- Nästa projekt — dold medan griden är full (12 rutor). Ta tillbaka den när en ruta blir ledig; JS:en hittar .tile-next själv.
         <div class="tile tile-next">
           <div class="tile-inner">
-            <span class="next-num">10</span>
+            <span class="next-num">11</span>
             <div>
               <span class="next-label" data-i18n="nextLabel">N&auml;sta projekt</span>
               <span class="next-status"><span data-i18n="nextStatus">Bygger</span><i class="caret"></i></span>
@@ -4068,6 +4196,7 @@
             </div>
           </div>
         </div>
+-->
 
         <a href="#contactSection" class="tile tile-cta">
           <div class="tile-inner">
@@ -4260,6 +4389,9 @@
         project10Name: 'SAUNA LOGGER',
         project10Desc: 'Automatisk logg av bastusessioner fr\u00e5n Harvia Xenio WiFi , temperaturkurvor, d\u00f6rr\u00f6ppningar, statistik och kalender i realtid via Raspberry Pi.',
         quote10: 'Hur m\u00e5nga g\u00e5nger har jag bastat i \u00e5r? Nu vet jag.',
+        project11Name: 'NAPPKALENDER',
+        project11Desc: 'Fiskeprognos som v\u00e4ger ihop solunar-perioder, m\u00e5nfas, lufttryck och vattentemperatur till ett nappbetyg per dag.',
+        quote11: 'Kan m\u00e5nen s\u00e4ga n\u00e4r fisken nappar?',
         project8Name: 'TURKOSJ\u00c4GAREN',
         project8Desc: 'Satellitanalys av 2\u00a0849 svenska stenbrott , 25 verifierade platser med turkost vatten p\u00e5 interaktiv karta med bildgalleri.',
         quote8: 'T\u00e4nk om man kunde hitta alla turkosa sj\u00f6ar i Sverige?',
@@ -4387,6 +4519,9 @@
         project10Name: 'SAUNA LOGGER',
         project10Desc: 'Automatic log of sauna sessions from Harvia Xenio WiFi , temperature curves, door openings, stats and calendar in real time via Raspberry Pi.',
         quote10: 'How many times have I had a sauna this year? Now I know.',
+        project11Name: 'NAPPKALENDER',
+        project11Desc: 'Fishing forecast that weighs solunar periods, moon phase, air pressure and water temperature into a daily bite score.',
+        quote11: 'Can the moon tell you when the fish will bite?',
         project8Name: 'TURKOSJÄGAREN',
         project8Desc: 'Satellite analysis of 2,849 Swedish quarries , 25 verified turquoise water sites on an interactive map with image gallery.',
         quote8: 'What if you could find every turquoise lake in Sweden?',
@@ -5546,8 +5681,108 @@
         return { update };
       }
 
-      // Tile 10: an outline that morphs between shapes. Every shape has the same 72 points,
-      // sampled clockwise from the top, so SMIL can interpolate the path.
+      // 10 Nappkalender: today's real moon phase, and a cursor that sweeps a 24 h bite curve.
+      // Score, tier and colour follow the cursor, with the same tiers and thresholds as the app.
+      function buildNapp(el) {
+        const W = 240, H = 40, LO = 20, HI = 90, TAU = Math.PI * 2;
+        const g = (h, mu, s) => Math.exp(-(((h - mu) / s) ** 2) / 2);
+        // two major periods (moon over and under foot), two minor ones (moonrise and moonset)
+        const score = (h) => 34 + 46 * g(h, 5.4, 1) + 40 * g(h, 17.8, 1.1)
+          + 22 * g(h, 11.6, 0.55) + 20 * (g(h, 23.4, 0.55) + g(h, -0.6, 0.55))
+          + 6 * Math.sin((h / 24) * TAU - 1.2);
+        const yOf = (s) => H * (1 - (Math.min(HI, Math.max(LO, s)) - LO) / (HI - LO));
+        const stop = (s) => (yOf(s) / H).toFixed(3);
+        const TIERS = [[70, 'topp', '52,211,153'], [54, 'bra', '56,189,248'], [38, 'okej', '251,191,36'], [-1, 'trogt', '251,113,133']];
+        const LABELS = { sv: { topp: 'Toppläge', bra: 'Bra', okej: 'Okej', trogt: 'Trögt', moon: 'Måne' }, en: { topp: 'Prime', bra: 'Good', okej: 'Fair', trogt: 'Slow', moon: 'Moon' } };
+        const tierOf = (s) => TIERS.find(([min]) => s >= min);
+
+        let line = '';
+        for (let i = 0; i <= 96; i++) {
+          const h = i / 4;
+          line += (i ? 'L' : 'M') + ((h / 24) * W).toFixed(1) + ' ' + yOf(score(h)).toFixed(2);
+        }
+        const band = (from, to) => `<rect class="napp-band" x="${(from / 24) * W}" y="0" width="${((to - from) / 24) * W}" height="${H}"/>`;
+        // hard colour steps at the tier thresholds, so the line changes colour where the tier does
+        const grads = `<stop offset="0" stop-color="rgb(${TIERS[0][2]})"/>` + TIERS.slice(1).map(([, , rgb], i) =>
+          `<stop offset="${stop(TIERS[i][0])}" stop-color="rgb(${TIERS[i][2]})"/><stop offset="${stop(TIERS[i][0])}" stop-color="rgb(${rgb})"/>`).join('');
+
+        // moon phase from the mean synodic month, counted from the new moon of 6 Jan 2000
+        const p = ((((Date.now() - Date.UTC(2000, 0, 6, 18, 14)) / 864e5) / 29.530588853) % 1 + 1) % 1;
+        const illum = (1 - Math.cos(p * TAU)) / 2;
+        const R = 46, rx = Math.abs(Math.cos(p * TAU)) * R, waxing = p < 0.5, crescent = p < 0.25 || p > 0.75;
+        const lit = `M50 ${50 - R}A${R} ${R} 0 0 ${waxing ? 1 : 0} 50 ${50 + R}A${rx.toFixed(2)} ${R} 0 0 ${waxing === crescent ? 0 : 1} 50 ${50 - R}Z`;
+
+        el.innerHTML = `
+          <div class="napp-top">
+            <div class="napp-val">72</div>
+            <div class="napp-meta"><i></i><span class="napp-tier"></span><span class="napp-time"></span></div>
+          </div>
+          <div class="napp-moon">
+            <svg viewBox="0 0 100 100">
+              <defs>
+                <radialGradient id="nappLit" cx="42%" cy="36%" r="70%"><stop offset="0" stop-color="#f4f8ff"/><stop offset="1" stop-color="#aebdd2"/></radialGradient>
+                <radialGradient id="nappDark" cx="42%" cy="36%" r="70%"><stop offset="0" stop-color="#243142"/><stop offset="1" stop-color="#121a24"/></radialGradient>
+              </defs>
+              <circle cx="50" cy="50" r="${R}" fill="url(#nappDark)" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
+              <path d="${lit}" fill="url(#nappLit)"/>
+              <g fill="rgba(8,14,22,0.2)"><circle cx="37" cy="35" r="8"/><circle cx="63" cy="58" r="11"/><circle cx="42" cy="71" r="5"/><circle cx="67" cy="29" r="4.5"/></g>
+            </svg>
+            <span class="napp-illum"></span>
+          </div>
+          <div class="napp-chart">
+            <svg viewBox="0 0 ${W} ${H}">
+              <defs>
+                <linearGradient id="nappTier" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="${H}">${grads}</linearGradient>
+                <clipPath id="nappClip"><rect class="napp-clip" x="0" y="-10" width="0" height="${H + 20}"/></clipPath>
+              </defs>
+              ${band(4.4, 6.4)}${band(16.7, 18.9)}
+              <path class="napp-grid" d="M${W / 4} 0V${H}M${W / 2} 0V${H}M${(W * 3) / 4} 0V${H}"/>
+              <path class="napp-base" d="${line}"/>
+              <g clip-path="url(#nappClip)">
+                <path class="napp-area" d="${line}L${W} ${H}L0 ${H}Z"/>
+                <path class="napp-line" d="${line}"/>
+              </g>
+              <g class="napp-cur"><line x1="0" y1="0" x2="0" y2="${H}"/><circle class="halo" cx="0" cy="0" r="5"/><circle class="dot" cx="0" cy="0" r="2.4"/></g>
+            </svg>
+          </div>`;
+
+        const valEl = el.querySelector('.napp-val');
+        const tierEl = el.querySelector('.napp-tier');
+        const timeEl = el.querySelector('.napp-time');
+        const illumEl = el.querySelector('.napp-illum');
+        const clip = el.querySelector('.napp-clip');
+        const cur = el.querySelector('.napp-cur');
+        const dots = cur.querySelectorAll('circle');
+        let tier = '', lastText = -1000;
+
+        function set(h, now) {
+          const x = (h / 24) * W, s = score(h), y = yOf(s).toFixed(2);
+          clip.setAttribute('width', x.toFixed(1));
+          cur.setAttribute('transform', `translate(${x.toFixed(1)} 0)`);
+          dots.forEach((c) => c.setAttribute('cy', y));
+          if (now - lastText < 70) return;
+          lastText = now;
+          const id = tierOf(s)[1];
+          if (id !== tier) { tier = id; el.dataset.tier = id; tierEl.textContent = LABELS[currentLang][id]; }
+          valEl.textContent = Math.round(s);
+          const min = Math.floor(h * 60);
+          timeEl.textContent = pad(Math.floor(min / 60) % 24) + ':' + pad(min % 60);
+        }
+
+        function relabel() {
+          illumEl.textContent = `${LABELS[currentLang].moon} ${Math.round(illum * 100)}%`;
+          if (tier) tierEl.textContent = LABELS[currentLang][tier];
+        }
+
+        relabel();
+        set(5.4, 0);
+        // one day every 10 s; reduced motion stays on the morning peak
+        const update = (now) => { if (now) set(((now / 1000) % 10) * 2.4, now); };
+        return { update, relabel };
+      }
+
+      // Next-project tile (hidden while the grid is full): an outline that morphs between shapes.
+      // Every shape has the same 72 points, sampled clockwise from the top, so SMIL can interpolate the path.
       const morphSvg = (function () {
         const host = wallEl.querySelector('.tile-next .tile-inner');
         if (!host) return null;
@@ -5593,7 +5828,7 @@
         return host.querySelector('.next-morph');
       })();
 
-      const builders = { shot: buildShot, stand: buildStand, pick: buildPick, cal: buildCal, topo: buildTopo, retro: buildRetro, thumbs: buildThumbs, vault: buildVault, sauna: buildSauna };
+      const builders = { shot: buildShot, stand: buildStand, pick: buildPick, cal: buildCal, topo: buildTopo, retro: buildRetro, thumbs: buildThumbs, vault: buildVault, sauna: buildSauna, napp: buildNapp };
       const visuals = [];
       wallEl.querySelectorAll('[data-vis]').forEach((el) => {
         const build = builders[el.dataset.vis];
